@@ -1,0 +1,75 @@
+---
+title: "wc product_tag"
+category: "wc-cli"
+url: "https://developer.woocommerce.com/docs/wc-cli/wc-cli-commands/wc-product-tag/"
+source: "docs/wc-cli/wc-cli-commands/wc-product-tag.md"
+source_github: "https://github.com/woocommerce/woocommerce/blob/ebf042dc132352fe5eecd0ca9bac3b27abe5cabc/docs/wc-cli/wc-cli-commands/wc-product-tag.md"
+order: 354
+depth: 2
+description: "Manage WooCommerce product tag resources."
+---
+# wc product_tag
+
+Manage WooCommerce product tag resources.
+
+## wc product_tag list
+
+List all product tags.
+
+- `--context` - Scope under which the request is made; determines fields present in response.
+- `--page` - Current page of the collection.
+- `--per_page` - Maximum number of items to be returned in result set. Defaults to 100 items.
+- `--search` - Limit results to those matching a string.
+- `--exclude` - Ensure result set excludes specific ids.
+- `--include` - Limit result set to specific ids.
+- `--offset` - Offset the result set by a specific number of items.
+- `--order` - Order sort attribute ascending or descending.
+- `--orderby` - Sort collection by resource attribute.
+- `--hide_empty` - Whether to hide resources not assigned to any products.
+- `--product` - Limit result set to resources assigned to a specific product.
+- `--slug` - Limit result set to resources with a specific slug.
+- `--fields` - Limit response to specific fields. Defaults to all fields.
+- `--field` - Get the value of an individual field.
+- `--format` - Render response in a particular format.
+
+    Default: table
+
+    Options: table, json, csv, ids, yaml, count, headers, body, envelope
+
+## wc product_tag create
+
+Create a new product tag.
+
+- `--name` - Name for the resource. (*Required*)
+- `--slug` - An alphanumeric identifier for the resource unique to its type.
+- `--description` - HTML description of the resource.
+- `--porcelain` - Output just the id when the operation is successful.
+
+## wc product_tag get `<id>`
+
+Get a single product tag.
+
+- `--context` - Scope under which the request is made; determines fields present in response.
+- `--fields` - Limit response to specific fields. Defaults to all fields.
+- `--field` - Get the value of an individual field.
+- `--format` - Render response in a particular format.
+
+    Default: table
+
+    Options: table, json, csv, yaml, headers, body, envelope
+
+## wc product_tag update `<id>`
+
+Update an existing product tag.
+
+- `--name` - Tag name.
+- `--slug` - An alphanumeric identifier for the resource unique to its type.
+- `--description` - HTML description of the resource.
+- `--porcelain` - Output just the id when the operation is successful.
+
+## wc product_tag delete `<id>`
+
+Delete an existing product tag.
+
+- `--force` - Required to be true, as resource does not support trashing.
+- `--porcelain` - Output just the id when the operation is successful.

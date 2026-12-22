@@ -1,0 +1,29 @@
+---
+title: "Understanding the risks of removing URL bases in WooCommerce"
+category: "best-practices"
+url: "https://developer.woocommerce.com/docs/best-practices/urls-and-routing/removing-product-product-category-or-shop-from-the-url/"
+source: "docs/best-practices/urls-and-routing/removing-product-product-category-or-shop-from-the-url.md"
+source_github: "https://github.com/woocommerce/woocommerce/blob/ebf042dc132352fe5eecd0ca9bac3b27abe5cabc/docs/best-practices/urls-and-routing/removing-product-product-category-or-shop-from-the-url.md"
+order: 116
+depth: 2
+description: "An explanation of the risks and potential issues associated with removing `/product/`, `/product-category/`, or `/shop/` from WooCommerce URLs, including performance and SEO concerns."
+---
+# Understanding the risks of removing URL bases in WooCommerce
+
+## In sum
+
+Removing  `/product/`,  `/product-category/`, or  `/shop/`  from the URLs is not advisable due to the way WordPress resolves its URLs. It uses the  `product-category`  (or any other text for that matter) base of a URL to detect that it is a URL leading to a product category. There are SEO plugins that allow you to remove this base, but that can lead to a number of problems with performance and duplicate URLs.
+
+## Better to avoid
+
+You will make it harder for WordPress to detect what page you are trying to reach when you type in a product category URL. Also, understand that the standard "Page" in WordPress always has no base text in the URL. For example:
+
+- `http://yoursite.com/about-page/` (this is the URL of a standard page)
+- `http://yoursite.com/product-category/category-x/` (this is the URL leading to a product category)
+
+What would happen if we remove that 'product-category' part?
+
+-   `http://yoursite.com/about-page/`
+-   `http://yoursite.com/category-x/`
+
+WordPress will have to do much more work to detect what page you are looking for when entering one of the above URLs. That is why we do not recommend using any SEO plugin to achieve this.
